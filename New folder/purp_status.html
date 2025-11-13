@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Product Status – Purp.live</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #060712;
+      color: #f9fafb;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: radial-gradient(circle at top, #1e293b, #020617);
+      border-radius: 18px;
+      padding: 24px 22px 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .product-subtitle {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .online {
+      background: rgba(22, 163, 74, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.4);
+    }
+    .online .dot { background: #4ade80; }
+    .degraded {
+      background: rgba(250, 204, 21, 0.12);
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.4);
+    }
+    .degraded .dot { background: #facc15; }
+    .offline {
+      background: rgba(248, 113, 113, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.4);
+    }
+    .offline .dot { background: #fca5a5; }
+    .message {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      margin-bottom: 16px;
+    }
+    .section {
+      padding: 10px 0 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.35);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+    .section-value {
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+    .footer {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+    .uptime {
+      font-weight: 500;
+      color: #a5b4fc;
+    }
+    .contact {
+      text-decoration: none;
+      color: #60a5fa;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="product-name">Purp.live</div>
+        <div class="product-subtitle">Digital product status</div>
+      </div>
+      <div id="status-pill" class="status-pill online">
+        <span class="dot"></span>
+        <span id="status-text">Online</span>
+      </div>
+    </div>
+
+    <p id="status-message" class="message">
+      All systems operational. Users can purchase and download the product without issues.
+    </p>
+
+    <div class="section">
+      <div>
+        <div class="section-label">Last Updated</div>
+        <div id="last-updated" class="section-value">Nov 12, 2025 · 10:30 PM EST</div>
+      </div>
+      <div>
+        <div class="section-label">Region</div>
+        <div class="section-value">Global</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="uptime">30d uptime: 99.98%</span>
+      <a class="contact" href="mailto:support@purp.live">Contact support</a>
+    </div>
+  </div>
+
+  <script>
+    const currentStatus = "online";
+
+    const messages = {
+      online: "All systems operational. Users can purchase and download the product without issues.",
+      degraded: "Service is available, but some features may be slow or limited.",
+      offline: "The product is currently unavailable. We are working to restore service."
+    };
+
+    const pill = document.getElementById("status-pill");
+    const statusText = document.getElementById("status-text");
+    const statusMessage = document.getElementById("status-message");
+    const lastUpdated = document.getElementById("last-updated");
+
+    function applyStatus(status) {
+      pill.classList.remove("online", "degraded", "offline");
+      pill.classList.add(status);
+      statusText.textContent =
+        status.charAt(0).toUpperCase() + status.slice(1);
+      statusMessage.textContent = messages[status];
+      lastUpdated.textContent = "Nov 12, 2025 · 10:30 PM EST";
+    }
+
+    applyStatus(currentStatus);
+  </script>
+</body>
+</html>
